@@ -7,12 +7,15 @@ to rebuild from scratch.
 | Project | What it makes |
 |---|---|
 | `walkthrough-captions/` | The 1:45 app walkthrough with beat captions on a plate below the phone screen |
-| `shipaton-promo/` | The 73s landscape promo: phone on the left, copy on the right, end card |
+
+The Shipaton promo used to live here as `shipaton-promo/`. It moved to the app
+repo, at `videos/shipaton-promo-reference-cut/`, which is where it is now
+edited. Its shoot brief went with it, to `docs/recording-brief.md` there.
 
 ## Editing either one
 
 ```bash
-cd videos/shipaton-promo
+cd videos/walkthrough-captions
 npm run dev       # opens Studio in the browser: timeline, canvas, drag to edit
 npm run check     # lint, runtime, layout, motion and contrast in one command
 npm run render    # writes out/<name>.mp4
