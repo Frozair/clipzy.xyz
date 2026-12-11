@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import {
   Subtitles,
   Check,
@@ -14,9 +15,8 @@ import {
   Share2,
   Sparkles,
 } from "lucide-react";
+import { sourceFrom, storeLinks } from "../storeLinks";
 
-const APP_STORE_URL = "https://apps.apple.com/us/app/clipzy-save-and-manage-clips/id6753856526";
-const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=xyz.clipzy";
 
 const previews = [
   { id: "review", label: "Review", src: "/app/release/02-keep.png" },
@@ -449,12 +449,16 @@ function ProductPreview({ activePreview, setActivePreview }) {
 }
 
 function StoreBadges({ className = "" }) {
+  // ?src= (x-reply, short) is carried to the stores so installs can be split by where they came from.
+  const src = useMemo(() => sourceFrom(window.location.search), []);
+  const links = useMemo(() => storeLinks(src), [src]);
+  const clicked = (store) => () => track("store_click", { store, src: src || "direct" });
   return (
     <div className={`store-badges ${className}`.trim()} aria-label="Download Clipzy">
-      <a href={APP_STORE_URL} target="_blank" rel="noreferrer" aria-label="Download Clipzy on the App Store">
+      <a href={links.appStore} onClick={clicked("app-store")} target="_blank" rel="noreferrer" aria-label="Download Clipzy on the App Store">
         <img src="/email/apple-app-store-badge.png" alt="Download on the App Store" />
       </a>
-      <a href={GOOGLE_PLAY_URL} target="_blank" rel="noreferrer" aria-label="Get Clipzy on Google Play">
+      <a href={links.googlePlay} onClick={clicked("google-play")} target="_blank" rel="noreferrer" aria-label="Get Clipzy on Google Play">
         <img src="/email/google-play-badge.png" alt="Get it on Google Play" />
       </a>
     </div>
